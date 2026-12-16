@@ -6,6 +6,11 @@ a response funnel, follow-up reminders, and CSV/JSON export.
 Built with vanilla JavaScript + Firebase (Auth, Firestore, Hosting).
 
 **Live demo:** https://job-tracker-thulasizwe.web.app
+<img width="627" height="521" alt="{EFAB8C1F-117B-4A85-86D3-094340173C6B}" src="https://github.com/user-attachments/assets/8d571993-cf7f-41b2-b53a-a91d0eef424d" />
+
+<img width="1437" height="943" alt="image" src="https://github.com/user-attachments/assets/a6275b71-6d45-4eaa-93a1-90c3c1395763" />
+
+<img width="1375" height="570" alt="image" src="https://github.com/user-attachments/assets/7b81b401-9234-4ad2-9ac1-dd718e39d1b4" />
 
 ---
 

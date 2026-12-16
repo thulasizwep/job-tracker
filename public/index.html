@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Job Application Tracker</title>
+  <meta name="description" content="Track job applications, set goals, see charts, and never lose a follow-up.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <h1 class="auth-title">Job application tracker</h1>
+    <p class="auth-sub">Sign in to sync your applications across devices.</p>
+
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" data-mode="login" role="tab">Sign in</button>
+      <button class="auth-tab" data-mode="register" role="tab">Create account</button>
+    </div>
+
+    <form id="authForm" novalidate>
+      <label for="authEmail">Email
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label for="authPassword">Password
+        <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+      </label>
+      <label for="authConfirm" class="confirm-field" hidden>Confirm password
+        <input id="authConfirm" type="password" minlength="6" autocomplete="new-password">
+      </label>
+
+      <p class="auth-error" id="authError" role="alert" hidden></p>
+
+      <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Sign in</button>
+    </form>
+
+    <button class="link-btn" id="resetPassword" type="button">Forgot password?</button>
+  </div>
+</div>
+
+<!-- ============ APP SCREEN ============ -->
+<div id="appScreen" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <h1>Job application tracker</h1>
+        <p class="sub" id="todayLabel"></p>
+      </div>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#dashboard" data-tab="dashboard">Dashboard</a>
+        <a href="#applications" data-tab="applications">Applications</a>
+        <a href="#data" data-tab="data">Data</a>
+      </nav>
+      <div class="user-box">
+        <span class="chip" id="sync" role="status" data-s="loading">Connecting…</span>
+        <button class="btn btn-ghost btn-small" id="signOutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- DASHBOARD -->
+      <div data-view="dashboard">
+        <div class="headline" id="headline"></div>
+
+        <div class="grid2">
+          <section class="panel" aria-labelledby="h-goals">
+            <h2 id="h-goals">Goals</h2>
+            <div id="goalMeters"></div>
+            <form class="goal-form" id="goalForm" onsubmit="return false">
+              <label for="goalApps">Applications per week<input id="goalApps" type="number" min="1" max="100" inputmode="numeric"></label>
+              <label for="goalInt">Interviews per month<input id="goalInt" type="number" min="1" max="50" inputmode="numeric"></label>
+              <label for="goalFollow">Follow up after (days)<input id="goalFollow" type="number" min="3" max="60" inputmode="numeric"></label>
+            </form>
+          </section>
+          <section class="panel" aria-labelledby="h-rem">
+            <h2 id="h-rem">Reminders</h2>
+            <ul class="rem" id="reminders"></ul>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="h-week">
+          <h2 id="h-week">Applications per week</h2>
+          <div class="chart-box" id="weekChart"></div>
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>Goal met</span>
+            <span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>Below goal</span>
+            <span><i style="background:var(--good)"></i>Weekly goal line</span>
+            <span>Weeks start Monday</span>
+          </div>
+        </section>
+
+        <div class="grid2">
+          <section class="panel" aria-labelledby="h-fun">
+            <h2 id="h-fun">Where applications end up</h2>
+            <div id="funnel"></div>
+            <div class="stack" id="stack" role="img" aria-label="Current status of applications"></div>
+            <div class="legend" id="stackLegend"></div>
+          </section>
+          <section class="panel" aria-labelledby="h-src">
+            <h2 id="h-src">Which sources reply</h2>
+            <div class="tablewrap" id="sources"></div>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="h-ins">
+          <h2 id="h-ins">Patterns</h2>
+          <ul class="insights" id="insights"></ul>
+        </section>
+      </div>
+
+      <!-- APPLICATIONS -->
+      <div data-view="applications" hidden>
+        <div class="quick">
+          <label for="quick">Quick add</label>
+          <div class="quick-row">
+            <input id="quick" type="text" maxlength="260" placeholder="Company, Role" autocomplete="off">
+            <button class="btn btn-primary" type="button" id="quickBtn">Add</button>
+          </div>
+          <p class="hint" style="margin-top:6px">Logs it as applied today. Use the full form below for source, link and notes.</p>
+        </div>
+
+        <form class="entry" id="appForm" autocomplete="off">
+          <h2 id="formTitle" style="margin-bottom:12px">Log an application</h2>
+          <div class="fields">
+            <label for="f-company">Company<input id="f-company" required maxlength="120"></label>
+            <label for="f-role">Role<input id="f-role" required maxlength="160"></label>
+            <label for="f-source">Source<select id="f-source"></select></label>
+            <label for="f-status">Status<select id="f-status"></select></label>
+            <label for="f-date">Date<input id="f-date" type="date"></label>
+            <label for="f-link">Posting link (https)<input id="f-link" type="url" maxlength="500" placeholder="https://"></label>
+            <label class="wide" for="f-notes">Notes<textarea id="f-notes" rows="2" maxlength="600"></textarea></label>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" id="formSubmit">Save application</button>
+            <button class="btn btn-ghost" type="button" id="formCancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+
+        <div class="filters">
+          <label class="sr" for="q">Search applications</label>
+          <input id="q" type="search" placeholder="Search company or role">
+          <label class="sr" for="fs">Filter by status</label>
+          <select id="fs"></select>
+        </div>
+        <ul class="list" id="appList"></ul>
+      </div>
+
+      <!-- DATA -->
+      <div data-view="data" hidden>
+        <section class="panel" aria-labelledby="h-exp">
+          <h2 id="h-exp">Export and backup</h2>
+          <p class="hint">Your applications are stored in your private account. Download a copy any time.</p>
+          <div class="datarow">
+            <button class="btn btn-primary" type="button" data-action="export-csv">Download CSV</button>
+            <button class="btn btn-ghost" type="button" data-action="export-json">Download JSON backup</button>
+          </div>
+          <div id="fallback" hidden style="margin-top:12px">
+            <p class="hint" style="margin-bottom:6px">Downloads are blocked here. Copy this text and save it as a file.</p>
+            <textarea id="fallbackText" rows="8" readonly></textarea>
+            <div class="actions"><button class="btn btn-ghost btn-small" type="button" data-action="copy-fallback">Copy</button></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="h-imp">
+          <h2 id="h-imp">Import</h2>
+          <p class="hint">Add applications from a JSON backup or a CSV with headers such as company, role, source, status, applied_on, link, notes.</p>
+          <div class="datarow"><input id="importFile" type="file" accept=".json,.csv,text/csv,application/json" aria-label="Choose a file to import"></div>
+        </section>
+        <section class="panel" aria-labelledby="h-del">
+          <h2 id="h-del">Delete account data</h2>
+          <p class="hint">Removes every application you have saved. Export first if you may want them back.</p>
+          <div class="datarow"><button class="btn btn-danger" type="button" id="eraseBtn" data-action="erase">Delete all applications</button></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Firebase SDK (v10 modular) -->
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

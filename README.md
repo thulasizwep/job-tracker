@@ -89,7 +89,7 @@ job-tracker/
 ### 2. Clone this repo
 
 ```bash
-git clone https://github.com/<your-username>/job-tracker.git
+git clone https://github.com/thulasizwep/job-tracker.git
 cd job-tracker
 ```
 

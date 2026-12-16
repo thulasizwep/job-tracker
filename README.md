@@ -13,6 +13,9 @@ Built with vanilla JavaScript + Firebase (Auth, Firestore, Hosting).
 
 <img width="1375" height="570" alt="image" src="https://github.com/user-attachments/assets/7b81b401-9234-4ad2-9ac1-dd718e39d1b4" />
 
+<img width="1375" height="570" alt="image" src="https://github.com/user-attachments/assets/56573578-c4b9-420f-8455-4d3a426727fd" />
+
+
 ---
 
 ## Features
